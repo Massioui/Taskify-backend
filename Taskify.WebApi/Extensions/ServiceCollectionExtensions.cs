@@ -1,4 +1,4 @@
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 namespace Taskify.WebApi.Extensions;
 
@@ -52,5 +52,5 @@ public static class ServiceCollectionExtensions
         // Register other services here as needed
 
         return services;
-    }   
+    }
 }
