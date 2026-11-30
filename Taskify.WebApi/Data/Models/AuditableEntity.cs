@@ -1,6 +1,4 @@
-﻿using Taskify.WebApi.Data.Models;
-
-namespace Taskify.WebApi.Controllers;
+﻿namespace Taskify.WebApi.Data.Models;
 
 public abstract class AuditableEntity : BaseEntity
 {
