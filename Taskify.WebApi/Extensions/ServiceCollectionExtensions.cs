@@ -1,15 +1,11 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Microsoft.OpenApi;
 
 namespace Taskify.WebApi.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    /// <summary>
-    /// Represents the extension methods for configuring OpenAPI in the Taskify Web API.
-    /// </summary>
-    /// <returns>
-    /// The updated IServiceCollection instance.
-    /// </returns>
     public static IServiceCollection AddTaskifyWebApiOpenApi(this IServiceCollection services)
     {
         services.AddOpenApi(options =>
@@ -22,7 +18,6 @@ public static class ServiceCollectionExtensions
                 document.Info.Contact = new OpenApiContact()
                 {
                     Name = "Taskify API",
-                    Email = "bouchaib@massioui.com",
                     Url = new Uri("https://github.com/Massioui")
                 };
 
@@ -41,12 +36,23 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    /// <summary>
-    /// Represents the extension methods for configuring services in the Taskify Web API.
-    /// </summary>
-    /// <returns>
-    /// The updated IServiceCollection instance.
-    /// </returns>
+    public static IServiceCollection AddTaskifyWebApiHttpJsonOptions(this IServiceCollection services)
+    {
+        services.ConfigureHttpJsonOptions(options =>
+        {
+            // Configure StringEnumConverter to use kebab-case for enum values
+            // Example: MyEnumValue -> my-enum-value
+            options.SerializerOptions.Converters.Add(
+                new JsonStringEnumConverter(JsonNamingPolicy.KebabCaseLower));
+
+            // Configure the serializer to use camelCase for property names
+            // Example: MyPropertyName -> myPropertyName
+            options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+        });
+        return services;
+    }
+
+
     public static IServiceCollection AddTaskifyWebApiServices(this IServiceCollection services)
     {
         // Register other services here as needed

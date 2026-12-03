@@ -4,8 +4,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddTaskifyWebApiServices();
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+// Add OpenAPI
 builder.Services.AddTaskifyWebApiOpenApi();
+
+// Add HttpJsonOptions 
+builder.Services.AddTaskifyWebApiHttpJsonOptions();
 
 // Configure routing to use lowercase URLs and query strings
 builder.Services.AddRouting(options =>
@@ -24,6 +28,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "v1");
+        options.RoutePrefix = string.Empty; // Serve Swagger at the app's root
     });
 }
 
