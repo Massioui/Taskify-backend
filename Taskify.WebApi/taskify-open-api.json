@@ -1,0 +1,18 @@
+{
+  "openapi": "3.2.0",
+  "info": {
+    "title": "Taskify API",
+    "description": "A Taskify API",
+    "termsOfService": "https://opensource.org/licenses/MIT",
+    "contact": {
+      "name": "Taskify API",
+      "url": "https://github.com/Massioui"
+    },
+    "license": {
+      "name": "MIT License",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "version": "v1"
+  },
+  "paths": { }
+}
